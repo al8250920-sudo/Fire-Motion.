@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fire-Motion | Aprende Animación</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: linear-gradient(120deg, #0f2027, #203a43, #2c5364); color: #fff; }
+    header { padding: 40px; text-align: center; }
+    header h1 { font-size: 3rem; animation: fire 2s infinite alternate; }
+    header p { margin-top: 10px; font-size: 1.2rem; opacity: 0.9; }
+
+    @keyframes fire {
+      from { text-shadow: 0 0 10px #ff6a00, 0 0 20px #ff6a00; }
+      to { text-shadow: 0 0 20px #ff0000, 0 0 40px #ff6a00; }
+    }
+
+    nav { display: flex; justify-content: center; gap: 20px; padding: 15px; background: rgba(0,0,0,0.3); }
+    nav button { background: none; border: 2px solid #ff6a00; color: #fff; padding: 10px 20px; cursor: pointer; border-radius: 20px; transition: 0.3s; }
+    nav button:hover { background: #ff6a00; }
+
+    section { padding: 40px; display: none; animation: fadeIn 0.8s ease; }
+    section.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
+    .card { background: rgba(255,255,255,0.1); padding: 20px; border-radius: 15px; transition: transform 0.3s; }
+    .card:hover { transform: scale(1.05); }
+
+    .timeline { margin-top: 30px; }
+    .timeline input { width: 100%; }
+    .year { margin-top: 20px; font-size: 1.5rem; color: #ffcc00; }
+    .desc { margin-top: 10px; }
+
+    footer { text-align: center; padding: 20px; background: rgba(0,0,0,0.4); margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔥 Fire-Motion 🔥</h1>
+    <p>Aprende animación, explora su historia y crea movimiento</p>
+  </header>
+
+  <nav>
+    <button onclick="showSection('inicio')">Inicio</button>
+    <button onclick="showSection('aprender')">Aprender Animación</button>
+    <button onclick="showSection('historia')">Animación a través del tiempo</button>
+  </nav>
+
+  <section id="inicio" class="active">
+    <h2>¿Qué es Fire-Motion?</h2>
+    <p>Fire-Motion es una plataforma interactiva dedicada a la animación. Aquí aprenderás cómo se crea, por qué es importante y cómo ha evolucionado con los años.</p>
+    <div class="card-container">
+      <div class="card">🎨 Creatividad sin límites</div>
+      <div class="card">🎞️ Aprende técnicas reales</div>
+      <div class="card">🚀 Explora la historia de la animación</div>
+    </div>
+  </section>
+
+  <section id="aprender">
+    <h2>¿Cómo se hace la animación?</h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>1. Idea y Guion</h3>
+        <p>Todo empieza con una historia o concepto que quieres contar.</p>
+      </div>
+      <div class="card">
+        <h3>2. Storyboard</h3>
+        <p>Se dibujan las escenas principales para planear el movimiento.</p>
+      </div>
+      <div class="card">
+        <h3>3. Animación</h3>
+        <p>Se crean los cuadros (frames) que dan la ilusión de movimiento.</p>
+      </div>
+      <div class="card">
+        <h3>4. Sonido y Edición</h3>
+        <p>Se agregan efectos de sonido, música y se ajustan tiempos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <h2>La animación a través de los años</h2>
+    <div class="timeline">
+      <input type="range" min="0" max="4" value="0" oninput="updateTimeline(this.value)">
+      <div class="year" id="year">1890</div>
+      <div class="desc" id="desc">Primeros juguetes ópticos como el zoótropo y el fenaquistiscopio.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Fire-Motion | Plataforma educativa de animación</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    const timelineData = [
+      { year: '1890', desc: 'Primeros juguetes ópticos que crean la ilusión de movimiento.' },
+      { year: '1920', desc: 'Nacimiento de la animación tradicional dibujada a mano.' },
+      { year: '1950', desc: 'Expansión de la animación en cine y televisión.' },
+      { year: '1990', desc: 'Animación digital y 3D comienza a dominar la industria.' },
+      { year: '2020', desc: 'Animación independiente y herramientas accesibles para todos.' }
+    ];
+
+    function updateTimeline(value) {
+      document.getElementById('year').textContent = timelineData[value].year;
+      document.getElementById('desc').textContent = timelineData[value].desc;
+    }
+  </script>
+</body>
+</html>
